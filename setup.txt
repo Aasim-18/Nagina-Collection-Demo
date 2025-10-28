@@ -1,0 +1,6 @@
+if logged/!loggedin in as a Customer: Seller Dashboard will not appear.
+Shop Category options with Image and Should be on HomePage.
+Sales And Hot Products Option with Best Deals.
+Related Featured Products inside a Specific Products.
+isko aik Female Touch dena honga(Female Friendly Website).
+
