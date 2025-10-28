@@ -25,7 +25,7 @@ import header_playstation_image from "./header_playstation_image.png";
 import header_macbook_image from "./header_macbook_image.png";
 import macbook_image from "./macbook_image.png";
 import bose_headphone_image from "./bose_headphone_image.png";
-import apple_earphone_image from "./apple_earphone_image.png";
+import bangle_type01_image from "./bangle_type01_image.png";
 import samsung_s23phone_image from "./samsung_s23phone_image.png";
 import venu_watch_image from "./venu_watch_image.png";
 import upload_area from "./upload_area.png";
@@ -75,7 +75,7 @@ export const assets = {
   header_macbook_image,
   macbook_image,
   bose_headphone_image,
-  apple_earphone_image,
+  bangle_type01_image,
   samsung_s23phone_image,
   venu_watch_image,
   upload_area,
@@ -139,7 +139,7 @@ export const productsDummyData = [
     "price": 499.99,
     "offerPrice": 399.99,
     "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/k4dafzhwhgcn5tnoylrw.webp",
+      "",
       "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/j212frakb8hdrhvhajhg.webp",
       "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/imwuugqxsajuwqpkegb5.webp",
       "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/k1oqaslw5tb3ebw01vvj.webp"
