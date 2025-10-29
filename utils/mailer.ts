@@ -1,26 +1,37 @@
-import nodemailer from 'nodemailer';
+import { MailtrapClient } from "mailtrap";
+import User from "@/models/userModel";
+import bcrypt from "bcryptjs";
 
-export const sendEmail = async ({email, emailType, userId}) => {
 
-  try {
-    const transporter = nodemailer.createTransport({
-  host: "smtp.ethereal.email",
-  port: 587,
-  secure: false, // true for 465, false for other ports
-  auth: {
-    user: "maddison53@ethereal.email",
-    pass: "jn7jnAPss4f63QBp6D",
-  },
-});
-     const mailOption = {
-        from: 'Aasim123@gmail.com',
-    to: email,
-    subject: emailType === "VERIFY_EMAIL" ? "Verify your email" : "Reset your password",
-    html: "<b>Hello world?</b>", // HTML body
+export const sendEmail = async ({email, emailType, userId}: any) => {
+
+ try {
+     const hashedToken = await bcrypt.hash(userId.toString(), 10);
+
+     if (emailType === "VERIFY") {
+      await User.findByIdAndUpdate(userId, {
+        verifyToken: hashedToken,
+        verifyTokenExpiry: Date.now() + 3600000,
+      });
+     } else if (emailType === "RESET") {
+      await User.findByIdAndUpdate(userId, {
+        forgotPasswordToken: hashedToken,
+        forgotPasswordTokenExpiry: Date.now() + 3600000,
+      });
      }
-    const mailResponce = await transporter.sendMail(mailOption);
-    return mailResponce;
 
+     
+
+
+  const client = new MailtrapClient({ token: process.env.MAILTRAP_TOKEN });
+
+await client.send({
+  from: { email: "hello@example.com" },
+  to: [{ email: "user@example.com" }],
+  subject: "Welcome!",
+  text: "Hello from Mailtrap!",
+});
+ 
   } catch (error: any) {
     throw new Error(error);
   }

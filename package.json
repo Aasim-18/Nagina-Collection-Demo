@@ -9,10 +9,11 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.2",
     "lucide-react": "^0.548.0",
+    "mailtrap": "^3.3.0",
     "mongoose": "^8.19.2",
     "next": "15.1.6",
-    "nodemailer": "^7.0.10",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.5.1"

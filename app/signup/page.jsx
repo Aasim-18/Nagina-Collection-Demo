@@ -20,10 +20,35 @@ export default function SignupPage() {
   );
 
  
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setSuccess('');
+  
+    // Connecting Backend
+    try {
+      const res = await fetch("/api/users/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fullName, email, password }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        alert("Signup successful!");
+        console.log("User:", data);
+        // Optionally redirect after signup:
+        // window.location.href = "/signin";
+      } else {
+        alert(data.message || "Signup failed!");
+      }
+    } catch (error) {
+      console.error("Error during signup:", error);
+      alert("Something went wrong. Please try again!");
+    }
+
+
 
    
     if (!fullName || !email || !password || !confirmPassword) {
@@ -49,6 +74,8 @@ export default function SignupPage() {
     setPassword('');
     setConfirmPassword('');
   };
+
+     
 
   
   return (
@@ -154,7 +181,8 @@ export default function SignupPage() {
               </div>
 
               {/* Submit Button */}
-              <button
+              <button 
+                 
                 type="submit"
                 className="w-full bg-pink-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-pink-700 transition-all duration-300 ease-in-out transform hover:-translate-y-0.5"
               >
