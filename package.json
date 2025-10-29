@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "lucide-react": "^0.548.0",
     "mongoose": "^8.19.2",
     "next": "15.1.6",
     "nodemailer": "^7.0.10",
