@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
+    "framer-motion": "^12.23.24",
     "lucide-react": "^0.548.0",
     "mailtrap": "^3.3.0",
     "mongoose": "^8.19.2",

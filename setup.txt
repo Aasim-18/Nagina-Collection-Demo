@@ -4,3 +4,10 @@ Sales And Hot Products Option with Best Deals.
 Related Featured Products inside a Specific Products.
 isko aik Female Touch dena honga(Female Friendly Website).
 
+// new plan 
+make Functional Frontend
+make it responsive for Mobiles
+Footer Section Thik karna hai 
+Featured Products change karna hai = change existing that card into Bangles and Clothes
+small changes in signup and signin page
+make currency into INR 

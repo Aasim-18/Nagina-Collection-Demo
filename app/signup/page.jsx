@@ -1,31 +1,95 @@
-"use client"; 
 
-import React, { useState } from 'react';
+"use client";
 
-import { User, Mail, Lock, ShoppingBag } from 'lucide-react';
+import React, { useState } from "react";
+import { User, Lock, Mail, Sparkles } from "lucide-react";
+
 
 
 export default function SignupPage() {
-  
-  const [fullName, setFullName] = useState('');
-  const [number, setNumber] = useState('');
-  const [password, setPassword] = useState('');
-  const [username, setusername] = useState('');
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
-  
-  
-  const [imgSrc, setImgSrc] = useState(
-    'https://placehold.co/600x900/fceded/883e4f?text=Find+Your+Style'
-  );
+  // form state
+  const [fullName, setFullName] = useState("");
+  const [number, setNumber] = useState("");
+  const [password, setPassword] = useState("");
+  const [username, setUsername] = useState("");
 
- 
+  // otp flow state
+  const [otpSent, setOtpSent] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+
+  // lightweight client-side validation
+  const validateNumber = (num) => {
+    // allow only digits and optional +, length between 8-15
+    const cleaned = (num || "").toString().replace(/[^0-9+]/g, "");
+    return cleaned.length >= 8 && cleaned.length <= 15;
+  };
+
+  const sendOTP = async () => {
+    if (!number) return alert("Please enter your WhatsApp number first.");
+    if (!validateNumber(number)) return alert("Enter a valid phone number (8-15 digits).");
+
+    try {
+      setIsSendingOtp(true);
+      const res = await fetch("/api/auth/send-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ number }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok) {
+        setOtpSent(true);
+        alert("OTP sent to your number ✨");
+      } else {
+        alert(data.message || "Failed to send OTP. Try again later.");
+      }
+    } catch (err) {
+      console.error("sendOTP error:", err);
+      alert("Network error while sending OTP.");
+    } finally {
+      setIsSendingOtp(false);
+    }
+  };
+
+  const verifyOTP = async () => {
+    if (!otp) return alert("Please enter the OTP.");
+
+    try {
+      setIsVerifying(true);
+      const res = await fetch("/api/auth/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ number, otp }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok) {
+        alert("Number verified ✅");
+      } else {
+        alert(data.message || "OTP verification failed.");
+      }
+    } catch (err) {
+      console.error("verifyOTP error:", err);
+      alert("Network error while verifying OTP.");
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
-    setSuccess('');
-  
-    // Connecting Backend
+
+    // basic validation before calling signup
+    if (!fullName || !number || !password || !username) {
+      return alert("Please fill in all fields.");
+    }
+    if (password.length < 8) return alert("Password must be at least 8 characters.");
+    if (!validateNumber(number)) return alert("Enter a valid phone number.");
+
     try {
       const res = await fetch("/api/users/signup", {
         method: "POST",
@@ -33,229 +97,145 @@ export default function SignupPage() {
         body: JSON.stringify({ fullName, number, password, username }),
       });
 
-      const data = await res.json();
-
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        alert("Signup successful!");
-        console.log("User:", data);
-        
+        alert("Welcome to QuickCart 💕");
+        // clear form
+        setFullName("");
+        setNumber("");
+        setPassword("");
+        setUsername("");
+        setOtp("");
+        setOtpSent(false);
       } else {
-        alert(data.message || "Signup failed!");
+        alert(data.message || "Signup failed. Please try again.");
       }
-    } catch (error) {
-      console.error("Error during signup:", error);
-      alert("Something went wrong. Please try again!");
+    } catch (err) {
+      console.error("signup error:", err);
+      alert("Network error during signup.");
     }
-
-
-
-   
-    if (!fullName || !number || !password || !username) {
-      setError('Please fill in all fields.');
-      return;
-    }
-    
-    if (password.length < 8) {
-      setError('Password must be at least 8 characters long.');
-      return;
-    }
-
-    
-    console.log('Form Submitted:', { fullName, number, password });
-    
-    
-    setSuccess('Account created successfully! Welcome!');
-    setFullName('');
-    setNumber('');
-    setPassword('');
-    setusername('');
   };
 
-     
-
-  
   return (
-    <div className="font-sans text-gray-800">
-      {/* This is a simple, custom modal for alerts.
-        We avoid using window.alert() or window.confirm().
-      */}
-      {(error || success) && (
-        <div 
-          className="fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm z-40 flex items-center justify-center"
-          onClick={() => { setError(''); setSuccess(''); }}
-        >
-          <div 
-            className={`bg-white p-6 rounded-2xl shadow-xl w-11/12 max-w-sm text-center ${error ? 'border-t-4 border-red-500' : 'border-t-4 border-pink-500'}`}
-            onClick={(e) => e.stopPropagation()} 
-          >
-            <h3 className={`text-xl font-bold mb-4 ${error ? 'text-red-600' : 'text-pink-600'}`}>
-              {error ? 'Oops!' : 'Welcome!'}
-            </h3>
-            <p className="text-gray-700 mb-6">{error || success}</p>
-            <button
-              onClick={() => { setError(''); setSuccess(''); }}
-              className={`w-full px-4 py-2 rounded-lg font-semibold text-white transition-colors duration-300 ${error ? 'bg-red-500 hover:bg-red-600' : 'bg-pink-500 hover:bg-pink-600'}`}
-            >
-              Close
-            </button>
+    <div className="min-h-screen bg-gradient-to-br from-[#EBC6FF] via-[#FFE8F4] to-[#FFF5DA] flex items-center justify-center p-4 font-sans">
+      <div className="bg-white/90 backdrop-blur-xl w-full max-w-4xl shadow-2xl rounded-3xl overflow-hidden flex flex-col md:flex-row">
+        {/* Left: Form */}
+        <div className="w-full md:w-1/2 p-8 md:p-12">
+          <div className="flex items-center gap-2 mb-6">
+            {/* icons may be undefined if lucide-react is absent; guard just in case */}
+            {Sparkles ? <Sparkles className="text-pink-500 w-6 h-6" /> : null}
+            <h1 className="text-3xl font-extrabold text-pink-600">QuickCart</h1>
           </div>
-        </div>
-      )}
 
-      {/* Main container */}
-      <div className="flex items-center justify-center min-h-screen bg-pink-50 p-4">
-        <div className="relative flex flex-col m-6 space-y-8 bg-white shadow-2xl rounded-2xl md:flex-row md:space-y-0 w-full max-w-5xl overflow-hidden">
-          
-          {/* Left Side (Form) */}
-          <div className="w-full md:w-1/2 p-8 sm:p-12">
-            {/* Header */}
-            <div className="flex items-center space-x-2 mb-6">
-              <ShoppingBag className="w-8 h-8 text-pink-600" />
-              <h1 className="text-3xl font-bold text-pink-900">Quick Cart</h1>
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">Hey Gorgeous ✨</h2>
+          <p className="text-gray-600 mb-6 text-sm">Create your fashion paradise account 💝</p>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="relative">
+              {User ? <User className="absolute left-3 top-1/2 -translate-y-1/2 text-pink-400" size={20} /> : null}
+              <input
+                aria-label="Full Name"
+                className="w-full bg-white/60 border border-pink-200 focus:ring-2 focus:ring-pink-300 rounded-lg p-3 pl-10"
+                placeholder="Full Name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+              />
             </div>
-            <h2 className="font-bold text-3xl md:text-4xl text-gray-800 mb-2">Create Your Account</h2>
-            <p className="text-sm md:text-base text-gray-600 mb-8">
-              Join us to unlock exclusive styles & offers!
-            </p>
 
-            {/* Signup Form */}
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Full Name Input */}
-              <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                  <User size={20} />
-                </span>
+            {/* Number + OTP */}
+            <div className="relative flex gap-2">
+              <div className="relative flex-1">
+                {Mail ? <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-pink-400" size={20} /> : null}
                 <input
-                  type="text"
-                  placeholder="Full Name"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:bg-white transition"
-                />
-              </div>
-
-              {/* Phone Number Input */}
-              <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                  <Mail size={20} />
-                </span>
-                <input
-                  type="number"
-                  placeholder="Enter Whatsapp Number"
+                  type="tel"
+                  inputMode="tel"
+                  aria-label="WhatsApp Number"
+                  placeholder="WhatsApp Number"
                   value={number}
                   onChange={(e) => setNumber(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:bg-white transition"
+                  className="w-full bg-white/60 border border-pink-200 focus:ring-2 focus:ring-pink-300 rounded-lg p-3 pl-10"
                 />
               </div>
 
-              {/* Password Input */}
-              <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                  <Lock size={20} />
-                </span>
-                <input
-                  type="password"
-                  placeholder="Password (8+ characters)"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:bg-white transition"
-                />
-              </div>
-
-              {/* Confirm Password Input */}
-              <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                  <Lock size={20} />
-                </span>
-                <input
-                  type="text"
-                  placeholder="Select a Username"
-                  value={username}
-                  onChange={(e) => setusername(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:bg-white transition"
-                />
-              </div>
-
-              {/* Submit Button */}
-              <button 
-                 
-                type="submit"
-                className="w-full bg-pink-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-pink-700 transition-all duration-300 ease-in-out transform hover:-translate-y-0.5"
-              >
-                Sign Up
-              </button>
-            </form>
-
-            {/* Divider */}
-            <div className="relative flex items-center justify-center w-full my-8">
-              <div className="flex-grow border-t border-gray-200"></div>
-              <span className="flex-shrink mx-4 text-xs font-semibold text-gray-400">
-                OR
-              </span>
-              <div className="flex-grow border-t border-gray-200"></div>
+              <button
+                type="button"
+                onClick={sendOTP}
+                disabled={isSendingOtp}
+                className={`px-4 ${isSendingOtp ? "bg-pink-300" : "bg-pink-500 hover:bg-pink-600"} text-white rounded-lg text-sm`}
+              >{isSendingOtp ? 'Sending...' : 'Verify'}</button>
             </div>
 
-            {/* Social Login Button */}
-            <button className="w-full flex items-center justify-center py-3 px-6 border border-gray-300 rounded-lg bg-white text-gray-700 font-semibold hover:bg-gray-50 transition-colors duration-300">
-              <svg
-                className="w-5 h-5 mr-3"
-                viewBox="0 0 48 48"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fill="#FFC107"
-                  d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"
+            {/* OTP Box */}
+            {otpSent && (
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  aria-label="OTP"
+                  placeholder="Enter OTP"
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value)}
+                  className="flex-1 bg-white/60 border border-pink-200 focus:ring-2 focus:ring-pink-300 rounded-lg p-3"
                 />
-                <path
-                  fill="#FF3D00"
-                  d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691z"
-                />
-                <path
-                  fill="#4CAF50"
-                  d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"
-                />
-                <path
-                  fill="#1976D2"
-                  d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C39.756 34.976 42.448 30.281 43.611 25.083V20.083z"
-                />
-              </svg>
-              Sign Up with Google
-            </button>
+                <button
+                  type="button"
+                  onClick={verifyOTP}
+                  disabled={isVerifying}
+                  className={`px-4 ${isVerifying ? 'bg-green-300' : 'bg-green-500 hover:bg-green-600'} text-white rounded-lg text-sm`}
+                >{isVerifying ? 'Verifying...' : 'Submit'}</button>
+              </div>
+            )}
 
-            {/* Sign In Link */}
-            <div className="mt-8 text-center text-sm">
-              <span className="text-gray-600">Already have an account? </span>
+            <div className="relative">
+              {Lock ? <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-pink-400" size={20} /> : null}
+              <input
+                type="password"
+                aria-label="Password"
+                placeholder="Password (8+ characters)"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full bg-white/60 border border-pink-200 focus:ring-2 focus:ring-pink-300 rounded-lg p-3 pl-10"
+              />
+            </div>
+
+            <div className="relative">
+              {User ? <User className="absolute left-3 top-1/2 -translate-y-1/2 text-pink-400" size={20} /> : null}
+              <input
+                type="text"
+                aria-label="Username"
+                placeholder="Username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="w-full bg-white/60 border border-pink-200 focus:ring-2 focus:ring-pink-300 rounded-lg p-3 pl-10"
+              />
+            </div>
+
+            <button type="submit" className="w-full bg-[#DC143C] text-white hover:bg-[#B01031] rounded-xl py-3 font-bold shadow-lg">
+              Create Account 💗
+            </button>
+          </form>
+
+          {/* small note */}
+          <p className="mt-4 text-xs text-gray-500">By creating an account you agree to our Terms & Privacy.</p>
+           <span className="text-gray-600">Already have an account? </span>
               <a href="/signin" className="font-semibold text-pink-600 hover:underline">
                 Sign In
               </a>
-            </div>
-          </div>
+        </div>
 
-          {/* Right Side (Image) */}
-          <div className="relative w-full md:w-1/2 hidden md:block">
-            {/*
-              We are now using a standard <img> tag to resolve the 'next/image' compilation error.
-              In a real Next.js project, you would use the <Image> component as before.
-            */}
-            <img
-              src={imgSrc}
-              alt="Stylish fashion items"
-              className="object-cover w-full h-full"
-              onError={() => {
-                setImgSrc(
-                  'https://placehold.co/600x900/fceded/883e4f?text=Style+Awaits'
-                );
-              }}
-            />
-            {/* Overlay text */}
-            <div className="absolute bottom-10 left-10 right-10 p-6 bg-white bg-opacity-70 backdrop-blur-sm rounded-lg shadow-lg">
-              <h3 className="text-3xl font-bold text-pink-900 mb-2">
-                Discover Weekly Drops
-              </h3>
-              <p className="text-gray-700">
-                Sign up to get first access to our newest collections and exclusive sales.
-              </p>
-            </div>
+        {/* Right: visual */}
+        <div className="hidden md:flex w-1/2 relative">
+          <img
+            src="https://res.cloudinary.com/ds8908v8l/image/upload/v1761817519/WhatsApp_Image_2025-10-30_at_15.13.58_eaf9116b_dgk2ha.jpg"
+            alt="fashion"
+            className="object-cover w-full h-full"
+            onError={(e) => {
+              // fallback in case image fails
+              e.currentTarget.src = 'https://placehold.co/800x1200/fceded/883e4f?text=Style+Awaits';
+            }}
+          />
+
+          <div className="absolute bottom-6 left-6 bg-white/80 backdrop-blur-lg p-4 rounded-xl shadow-xl text-pink-600 font-semibold text-sm">
+            🌸 Be Stylish. Be You.
           </div>
         </div>
       </div>

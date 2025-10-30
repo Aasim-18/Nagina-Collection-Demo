@@ -1,215 +1,115 @@
-"use client"; // Add this at the very top
+"use client";
 
-import React, { useState } from 'react';
-// import Image from 'next/image'; // Import commented out to prevent build errors
-import { Mail, Lock, ShoppingBag } from 'lucide-react';
+// We'll use lucide-react for icons, just like in the inspiration image.
+// Make sure to install it: npm install lucide-react
+import { User, Lock, Sparkles, Heart } from 'lucide-react';
 
-/*
- * E-commerce Signin Page Component (Next.js)
+/**
+ * A Next.js page component for user sign-in.
+ * This should be placed in a directory like `app/signin/page.jsx`
  *
- * This is a Client Component for a Next.js signin page.
- * It's saved as `app/signin/page.jsx`.
+ * It features a two-column layout on larger screens, inspired by the provided image:
+ * 1. The left column contains the sign-in form.
+ * 2. The right column contains a thematic image, which is hidden on mobile for a focused experience.
  */
-export default function SigninPage() {
-  // State hooks for form inputs
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
-  
-  // State for the placeholder image source
-  const [imgSrc, setImgSrc] = useState(
-    'https://placehold.co/600x900/f8f0fc/6b21a8?text=Welcome+Back'
-  );
-
-  // Handle form submission
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setError('');
-    setSuccess('');
-
-    // Basic validation
-    if (!email || !password) {
-      setError('Please fill in both email and password.');
-      return;
-    }
-
-    // --- --- --- --- --- --- --- --- --- --- --- ---
-    // In a real application, you would send this
-    // data to your backend API for authentication.
-    // We'll just simulate a successful signin.
-    // --- --- --- --- --- --- --- --- --- --- --- ---
-    console.log('Form Submitted:', { email, password });
-    
-    // Show success message and clear form
-    setSuccess('Signed in successfully. Welcome back!');
-    setEmail('');
-    setPassword('');
-  };
-
-  // Main component render
+export default function SignInPage() {
   return (
-    <div className="font-sans text-gray-800">
-      {/* This is a simple, custom modal for alerts.
-        We avoid using window.alert() or window.confirm().
-      */}
-      {(error || success) && (
-        <div 
-          className="fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm z-40 flex items-center justify-center"
-          onClick={() => { setError(''); setSuccess(''); }}
-        >
-          <div 
-            className={`bg-white p-6 rounded-2xl shadow-xl w-11/12 max-w-sm text-center ${error ? 'border-t-4 border-red-500' : 'border-t-4 border-pink-500'}`}
-            onClick={(e) => e.stopPropagation()} // Prevent closing on modal click
-          >
-            <h3 className={`text-xl font-bold mb-4 ${error ? 'text-red-600' : 'text-pink-600'}`}>
-              {error ? 'Oops!' : 'Success!'}
-            </h3>
-            <p className="text-gray-700 mb-6">{error || success}</p>
-            <button
-              onClick={() => { setError(''); setSuccess(''); }}
-              className={`w-full px-4 py-2 rounded-lg font-semibold text-white transition-colors duration-300 ${error ? 'bg-red-500 hover:bg-red-600' : 'bg-pink-500 hover:bg-pink-600'}`}
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Main container */}
-      <div className="flex items-center justify-center min-h-screen bg-pink-50 p-4">
-        <div className="relative flex flex-col m-6 space-y-8 bg-white shadow-2xl rounded-2xl md:flex-row md:space-y-0 w-full max-w-5xl overflow-hidden">
+    // Main container with a soft gradient background
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-yellow-50 flex items-center justify-center p-4 font-sans">
+      
+      {/* Main card: rounded, shadowed, and overflows hidden for clean corners */}
+      <div className="flex w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden my-8">
+        
+        {/* Left Column: Form Content */}
+        <div className="w-full lg:w-1/2 p-8 sm:p-12">
           
-          {/* Left Side (Form) */}
-          <div className="w-full md:w-1/2 p-8 sm:p-12">
-            {/* Header */}
-            <div className="flex items-center space-x-2 mb-6">
-              <ShoppingBag className="w-8 h-8 text-pink-600" />
-              <h1 className="text-3xl font-bold text-pink-900">QuickCart</h1>
-            </div>
-            <h2 className="font-bold text-3xl md:text-4xl text-gray-800 mb-2">Welcome Back!</h2>
-            <p className="text-sm md:text-base text-gray-600 mb-8">
-              Sign in to your account to continue.
-            </p>
+          {/* Logo */}
+          <div className="flex items-center mb-6">
+            <Sparkles className="text-pink-500 w-8 h-8 mr-2" />
+            <h1 className="text-3xl font-bold text-gray-800">QuickCart</h1>
+          </div>
 
-            {/* Signin Form */}
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Email Input */}
+          {/* Headline & Sub-headline */}
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Welcome Back, Gorgeous! ✨</h2>
+          <p className="text-gray-600 mb-8">Sign in to access your fashion paradise ❤️</p>
+
+          {/* Sign-In Form */}
+          <form className="space-y-6">
+            
+            {/* Username Input */}
+            <div>
+              <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-2">Username</label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                  <Mail size={20} />
+                <span className="absolute inset-y-0 left-0 flex items-center pl-3.5" aria-hidden="true">
+                  <User className="w-5 h-5 text-gray-400" />
                 </span>
                 <input
-                  type="email"
-                  placeholder="Email Address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:bg-white transition"
+                  type="text"
+                  id="username"
+                  name="username"
+                  placeholder="your-username"
+                  required
+                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-300 focus:border-pink-500 outline-none transition duration-200"
                 />
               </div>
+            </div>
 
-              {/* Password Input */}
+            {/* Password Input */}
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <label htmlFor="password" className="block text-sm font-medium text-gray-700">Password</label>
+                <a href="#" className="text-sm text-pink-600 hover:underline">Forgot password?</a>
+              </div>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                  <Lock size={20} />
+                <span className="absolute inset-y-0 left-0 flex items-center pl-3.5" aria-hidden="true">
+                  <Lock className="w-5 h-5 text-gray-400" />
                 </span>
                 <input
                   type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:bg-white transition"
+                  id="password"
+                  name="password"
+                  placeholder="8+ characters"
+                  required
+                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-300 focus:border-pink-500 outline-none transition duration-200"
                 />
               </div>
-
-              {/* Forgot Password Link */}
-              <div className="text-right text-sm">
-                <a href="#" className="font-semibold text-pink-600 hover:underline">
-                  Forgot Password?
-                </a>
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full bg-pink-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-pink-700 transition-all duration-300 ease-in-out transform hover:-translate-y-0.5"
-              >
-                Sign In
-              </button>
-            </form>
-
-            {/* Divider */}
-            <div className="relative flex items-center justify-center w-full my-8">
-              <div className="flex-grow border-t border-gray-200"></div>
-              <span className="flex-shrink mx-4 text-xs font-semibold text-gray-400">
-                OR
-              </span>
-              <div className="flex-grow border-t border-gray-200"></div>
             </div>
 
-            {/* Social Login Button */}
-            <button className="w-full flex items-center justify-center py-3 px-6 border border-gray-300 rounded-lg bg-white text-gray-700 font-semibold hover:bg-gray-50 transition-colors duration-300">
-              <svg
-                className="w-5 h-5 mr-3"
-                viewBox="0 0 48 48"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fill="#FFC107"
-                  d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"
-                />
-                <path
-                  fill="#FF3D00"
-                  d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C16.318 4 9.656 8.337 6.306 14.691z"
-                />
-                <path
-                  fill="#4CAF50"
-                  d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"
-                />
-                <path
-                  fill="#1976D2"
-                  d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C39.756 34.976 42.448 30.281 43.611 25.083V20.083z"
-                />
-              </svg>
-              Sign In with Google
+            {/* Sign In Button */}
+            <button
+              type="submit"
+              className="w-full bg-pink-500 text-white py-3 rounded-lg font-semibold text-lg flex items-center justify-center shadow-lg hover:bg-pink-600 transition duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2"
+            >
+              Sign In
+              <Heart className="w-5 h-5 ml-2 fill-white" />
             </button>
+          </form>
 
-            {/* Sign Up Link */}
-            <div className="mt-8 text-center text-sm">
-              <span className="text-gray-600">Don't have an account? </span>
-              <a href="/signup" className="font-semibold text-pink-600 hover:underline">
-                Sign Up
-              </a>
-            </div>
-          </div>
+          {/* Footer Link to Sign Up */}
+          <p className="text-center text-gray-600 mt-8">
+            Don't have an account?{' '}
+            <a href="/signup" className="text-pink-600 font-semibold hover:underline">
+              Sign up
+            </a>
+          </p>
+        </div>
 
-          {/* Right Side (Image) */}
-          <div className="relative w-full md:w-1/2 hidden md:block">
-            {/*
-              We are now using a standard <img> tag to resolve the 'next/image' compilation error.
-              In a real Next.js project, you would use the <Image> component as before.
-            */}
-            <img
-              src={imgSrc}
-              alt="Stylish fashion items"
-              className="object-cover w-full h-full"
-              onError={() => {
-                setImgSrc(
-                  'https://placehold.co/600x900/f8f0fc/6b21a8?text=Welcome+Back'
-                );
-              }}
-            />
-            {/* Overlay text */}
-            <div className="absolute bottom-10 left-10 right-10 p-6 bg-white bg-opacity-70 backdrop-blur-sm rounded-lg shadow-lg">
-              <h3 className="text-3xl font-bold text-pink-900 mb-2">
-                Style Awaits You
-              </h3>
-              <p className="text-gray-700">
-                Sign in to see your saved items, checkout faster, and get updates.
-              </p>
-            </div>
+        {/* Right Column: Image */}
+        {/* This column is hidden on screens smaller than 'lg' (1024px) */}
+        <div className="hidden lg:block lg:w-1/2 relative">
+          <img
+            // Using a placeholder that matches the theme of the original image
+            src="https://res.cloudinary.com/ds8908v8l/image/upload/v1761819047/unnamed_yjw4vo.jpg"
+            alt="Fashion Model in a green dress"
+            className="w-full h-full object-cover"
+            onError={(e) => { e.currentTarget.src = 'https://placehold.co/800x1000/cccccc/333333?text=Image+Not+Found'; }}
+          />
+          {/* Replicating the "Be Stylish. Be You." banner from the image */}
+          <div className="absolute bottom-10 left-10 bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-lg">
+            <p className="text-lg font-semibold text-gray-800">Be Stylish. Be You.</p>
           </div>
         </div>
+
       </div>
     </div>
   );
