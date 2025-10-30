@@ -2,7 +2,7 @@ import {connect} from "@/dbConfig/dbConfig";
 import User from "@/models/userModel";
 import bcrypt from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server"
-import { sendEmail } from "@/utils/mailer";
+
 
 
 
@@ -11,11 +11,11 @@ connect();
 export async function POST(request: NextRequest) {
     try {
         const reqBody = await request.json();
-        const {username, email, password} = reqBody;
+        const {username, number, password} = reqBody;
         // validation 
         console.log(reqBody)
 
-     const user = await User.findOne({email});
+     const user = await User.findOne({number});
 
         if(user){
             return NextResponse.json({message: "User already exists"}, {status: 400});
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
 
        const newUser = new User({
         username,
-        email,
+        number,
         password: hashedPassword
        })
 
@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
        console.log("User registered:", savedUser);
        
        // sending Mail
-       await sendEmail({email, emailType: "VERIFY_EMAIL", userId: savedUser._id});
+      
       return NextResponse.json({message: "User registered successfully. Please check your email to verify your account.",
         success: true,
         savedUser

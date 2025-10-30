@@ -2,7 +2,7 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 
 interface IUser extends Document {
   username: string;
-  email: string;
+  number: number;
   password: string;
   isVerified: boolean;
   isAdmin: boolean;
@@ -18,9 +18,9 @@ const userSchema = new Schema<IUser>({
     required: [true, "Username is required"],
     unique: true,
   },
-  email: {
-    type: String,
-    required: [true, "Email is required"],
+  number: {
+    type: Number,
+    required: [true, "Phone Number is required"],
     unique: true,
   },
   password: {

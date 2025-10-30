@@ -8,9 +8,9 @@ import { User, Mail, Lock, ShoppingBag } from 'lucide-react';
 export default function SignupPage() {
   
   const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
+  const [number, setNumber] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [username, setusername] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   
@@ -30,7 +30,7 @@ export default function SignupPage() {
       const res = await fetch("/api/users/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, email, password }),
+        body: JSON.stringify({ fullName, number, password, username }),
       });
 
       const data = await res.json();
@@ -38,8 +38,7 @@ export default function SignupPage() {
       if (res.ok) {
         alert("Signup successful!");
         console.log("User:", data);
-        // Optionally redirect after signup:
-        // window.location.href = "/signin";
+        
       } else {
         alert(data.message || "Signup failed!");
       }
@@ -51,28 +50,25 @@ export default function SignupPage() {
 
 
    
-    if (!fullName || !email || !password || !confirmPassword) {
+    if (!fullName || !number || !password || !username) {
       setError('Please fill in all fields.');
       return;
     }
-    if (password !== confirmPassword) {
-      setError('Passwords do not match.');
-      return;
-    }
+    
     if (password.length < 8) {
       setError('Password must be at least 8 characters long.');
       return;
     }
 
     
-    console.log('Form Submitted:', { fullName, email, password });
+    console.log('Form Submitted:', { fullName, number, password });
     
     
     setSuccess('Account created successfully! Welcome!');
     setFullName('');
-    setEmail('');
+    setNumber('');
     setPassword('');
-    setConfirmPassword('');
+    setusername('');
   };
 
      
@@ -90,7 +86,7 @@ export default function SignupPage() {
         >
           <div 
             className={`bg-white p-6 rounded-2xl shadow-xl w-11/12 max-w-sm text-center ${error ? 'border-t-4 border-red-500' : 'border-t-4 border-pink-500'}`}
-            onClick={(e) => e.stopPropagation()} // Prevent closing on modal click
+            onClick={(e) => e.stopPropagation()} 
           >
             <h3 className={`text-xl font-bold mb-4 ${error ? 'text-red-600' : 'text-pink-600'}`}>
               {error ? 'Oops!' : 'Welcome!'}
@@ -138,16 +134,16 @@ export default function SignupPage() {
                 />
               </div>
 
-              {/* Email Input */}
+              {/* Phone Number Input */}
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
                   <Mail size={20} />
                 </span>
                 <input
-                  type="email"
-                  placeholder="Email Address"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  type="number"
+                  placeholder="Enter Whatsapp Number"
+                  value={number}
+                  onChange={(e) => setNumber(e.target.value)}
                   className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:bg-white transition"
                 />
               </div>
@@ -172,10 +168,10 @@ export default function SignupPage() {
                   <Lock size={20} />
                 </span>
                 <input
-                  type="password"
-                  placeholder="Confirm Password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  type="text"
+                  placeholder="Select a Username"
+                  value={username}
+                  onChange={(e) => setusername(e.target.value)}
                   className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:bg-white transition"
                 />
               </div>
