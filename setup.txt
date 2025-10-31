@@ -11,3 +11,21 @@ Footer Section Thik karna hai
 Featured Products change karna hai = change existing that card into Bangles and Clothes
 small changes in signup and signin page
 make currency into INR 
+
+// 
+go to seller dashBoard button.
+Womens, Bangles and Kids Section bhi banana.
+all photo chnage.
+//
+Extra = as a best seller Products.
+Seller Dashboard.
+Analayts Dashboard.
+Search bar Section should be Working. 
+//
+
+Mobile mai Womens aur Kids and Bangles
+
+
+
+
+

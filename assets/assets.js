@@ -34,8 +34,9 @@ import sony_airbuds_image from "./sony_airbuds_image.png";
 import asus_laptop_image from "./asus_laptop_image.png";
 import projector_image from "./projector_image.png";
 import playstation_image from "./playstation_image.png";
-import girl_with_headphone_image from "./girl_with_headphone_image.png";
-import girl_with_earphone_image from "./girl_with_earphone_image.png";
+import girl_image_forCard from "./girl_image_forCard.png";
+import kids_fashion_image from "./kids_fashion_image.jpg";
+import bangles_Card_Image from "./bangles_Card_Image.jpeg";
 import md_controller_image from "./md_controller_image.png";
 import sm_controller_image from "./sm_controller_image.png";
 import jbl_soundbox_image from "./jbl_soundbox_image.png";
@@ -84,8 +85,9 @@ export const assets = {
   asus_laptop_image,
   projector_image,
   playstation_image,
-  girl_with_headphone_image,
-  girl_with_earphone_image,
+  girl_image_forCard,
+  kids_fashion_image,
+  bangles_Card_Image,
   md_controller_image,
   sm_controller_image,
   jbl_soundbox_image,
@@ -134,17 +136,17 @@ export const productsDummyData = [
   {
     "_id": "67a1f4e43f34a77b6dde9144",
     "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "Apple AirPods Pro 2nd gen",
-    "description": "Apple AirPods Pro (2nd Gen) with MagSafe Case (USB-C) provide excellent sound, active noise cancellation, and a comfortable fit. The USB-C case ensures quick charging, and they pair seamlessly with Apple devices for an effortless audio experience.",
-    "price": 499.99,
-    "offerPrice": 399.99,
+    "name": "Premium Bangles Set",
+    "description": "Elevate your style with this exquisite Premium Bangles Set, featuring a blend of traditional craftsmanship and modern design. Made from high-quality materials, these bangles are perfect for any occasion, adding a touch of elegance and sophistication to your look. Whether you're dressing up for a festive event or adding flair to your everyday attire, this set is a must-have accessory.",
+    "price": 9.99,
+    "offerPrice": 5.99,
     "image": [
-      "https://res.cloudinary.com/ds8908v8l/image/upload/v1761648871/bangle_type01_image_iue1w3.png",
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/j212frakb8hdrhvhajhg.webp",
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/imwuugqxsajuwqpkegb5.webp",
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/k1oqaslw5tb3ebw01vvj.webp"
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1761832289/images_4_fbxrtp.jpg",
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1761824234/images_2_akwxpz.jpg",
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1761832274/images_3_hur59n.jpg",
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1761832301/images_5_yvli1w.jpg"
     ],
-    "category": "Earphone",
+    "category": "Bangle",
     "date": 1738667236865,
     "__v": 0
   },

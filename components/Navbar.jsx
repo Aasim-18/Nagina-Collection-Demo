@@ -1,122 +1,129 @@
 "use client";
-import React, { useState } from "react";
-import { assets } from "@/assets/assets";
-import Link from "next/link";
-import { useAppContext } from "@/context/AppContext";
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { assets } from "@/assets/assets";
+import { Heart, ShoppingBag, User, Search } from "lucide-react";
+import { useState } from "react";
+
+
 
 export default function Navbar() {
-  const { isSeller, router } = useAppContext();
-  const [openCategories, setOpenCategories] = useState(false);
+  const router = useRouter();
+const [showMenu, setShowMenu] = useState(false);
 
   return (
-    <nav className="flex items-center justify-between px-6 md:px-16 lg:px-32 py-4 border-b bg-[#fdf2f8] border-pink-200 text-gray-700 shadow-sm">
-      {/* Logo */}
-      <Image
-        className="cursor-pointer h-12 w-auto md:h-16 object-contain"
-        onClick={() => router.push("/all-products")}
-        src={assets.logo}
-        alt="logo"
-      />
+    <nav className="w-full shadow-sm border-b border-pink-200 bg-white sticky top-0 z-50">
+      {/* Top Border Accent (Myntra Style) */}
+      <div className="h-1 w-full bg-gradient-to-r from-pink-400 via-purple-500 to-pink-300"></div>
 
-      {/* Desktop Menu */}
-      <div className="hidden md:flex items-center gap-6">
-        <Link href="/" className="hover:text-[#c26db8] font-medium transition">
-          Home
-        </Link>
-
-        {/* Categories Dropdown */}
-        <div className="relative">
-          <button
-            onClick={() => setOpenCategories(!openCategories)}
-            className="flex items-center gap-1 hover:text-[#c26db8] font-medium"
-          >
-            Categories <ChevronDown className="h-4 w-4" />
-          </button>
-
-          <AnimatePresence>
-            {openCategories && (
-              <motion.div
-                initial={{ opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 5 }}
-                className="absolute top-8 left-0 bg-white shadow-lg border border-pink-200 rounded-xl py-2 w-40 z-20"
-              >
-                <Link
-                  href="/all-products"
-                  className="block px-4 py-2 hover:bg-pink-50"
-                >
-                  All Products
-                </Link>
-                <Link
-                  href="/category/bangles"
-                  className="block px-4 py-2 hover:bg-pink-50"
-                >
-                  Bangles
-                </Link>
-                <Link
-                  href="/category/clothes"
-                  className="block px-4 py-2 hover:bg-pink-50"
-                >
-                  Clothes
-                </Link>
-              </motion.div>
-            )}
-          </AnimatePresence>
+      <div className="flex items-center justify-between px-4 md:px-10 lg:px-20 py-3">
+        
+        {/* Logo */}
+        <div className="flex items-center cursor-pointer" onClick={() => router.push("/")}>
+          <Image
+            src={assets.logo}
+            alt="Logo"
+            className="h-10 w-auto md:h-14 object-contain"
+          />
         </div>
 
-        <Link href="/all-products" className="hover:text-[#c26db8] font-medium transition">
-          Shop
-        </Link>
-        <Link href="/about" className="hover:text-[#c26db8] font-medium transition">
-          About Us
-        </Link>
-        <Link href="/contact" className="hover:text-[#c26db8] font-medium transition">
-          Contact
-        </Link>
+        {/* Category Links */}
+        <div className="hidden md:flex items-center gap-6 font-medium text-gray-700 text-sm">
+          <Link href="/category/women" className="hover:text-pink-600">WOMEN</Link>
+          <Link href="/category/bangles" className="hover:text-pink-600">BANGLES</Link>
+          <Link href="/category/kids" className="hover:text-pink-600">KIDS</Link>
+          <Link href="/" className="hover:text-pink-600">HOME</Link>
+        </div>
 
-        {isSeller && (
-          <button
-            onClick={() => router.push("/seller")}
-            className="text-xs bg-white border border-pink-300 px-4 py-1.5 rounded-full hover:bg-pink-50"
-          >
-            Seller Dashboard
+        {/* Search Box */}
+        <div className="hidden md:flex items-center bg-gray-100 px-3 py-2 rounded-lg w-[350px] focus-within:ring-2 focus-within:ring-pink-400">
+          <Search size={18} className="text-gray-500" />
+          <input
+            className="bg-transparent outline-none text-sm w-full px-2"
+            type="text"
+            placeholder="Search for products, brands and more"
+          />
+        </div>
+
+        {/* Right Icons */}
+        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+
+          {/* Profile */}
+          <button onClick={() => router.push("/signin")} className="flex flex-col items-center hover:text-pink-600">
+            <User size={20} />
+            <span>Profile</span>
           </button>
-        )}
-      </div>
 
-      {/* Right Side Icons */}
-      <div className="hidden md:flex items-center gap-4">
-        <Image className="w-4 h-4" src={assets.search_icon} alt="search icon" />
-        <button
-          onClick={() => router.push("/signin")}
-          className="flex items-center gap-2 text-sm bg-[#c26db8] text-white px-4 py-2 rounded-full hover:bg-[#b35aa8]"
-        >
-          <Image className="w-4 h-4" src={assets.user_icon} alt="user icon" />
-          Account
-        </button>
-      </div>
 
-      {/* Mobile */}
-      <div className="md:hidden flex items-center gap-3">
-        {isSeller && (
-          <button
-            onClick={() => router.push("/seller")}
-            className="text-xs bg-white border border-pink-300 px-4 py-1.5 rounded-full hover:bg-pink-50"
-          >
-            Dashboard
-          </button>
-        )}
-        <button
-          onClick={() => router.push("/signin")}
-          className="flex items-center gap-2 bg-[#c26db8] text-white px-4 py-2 rounded-full"
-        >
-          <Image className="w-4 h-4" src={assets.user_icon} alt="user icon" />
-          Account
-        </button>
-      </div>
+          {/* Bag */}
+          <Link href="/cart" className="flex flex-col items-center hover:text-pink-600">
+            <ShoppingBag size={20} />
+            <span>Bag</span>
+          </Link>
+
+        </div>
+
+        {/* Mobile Search & Menu */}
+<div className="md:hidden flex items-center gap-4">
+ 
+
+  <button
+    onClick={() => router.push("/signin")}
+    className="bg-pink-500 text-white px-4 py-1.5 rounded-full text-sm"
+  >
+    Account
+  </button>
+</div>
+
+
+  </div>
+<div className="md:hidden flex items-center gap-3">
+
+  {/* Search */}
+  <button onClick={() => router.push("/search")}>
+    <Search size={22} className="text-gray-700" />
+  </button>
+
+  {/* Dropdown Button */}
+  <button
+    onClick={() => setShowMenu(!showMenu)}
+    className="bg-pink-50 text-pink-600 border border-pink-200 px-3 py-1.5 rounded-full text-xs font-medium"
+  >
+    Shop ▼
+  </button>
+
+  
+</div>
+
+{/* Dropdown Menu */}
+{showMenu && (
+  <div className="md:hidden absolute mt-2 right-4 bg-white border border-pink-200 rounded-lg shadow-lg z-50 p-2 text-sm w-32">
+
+    <button
+      onClick={() => { setShowMenu(false); router.push("/category/women"); }}
+      className="block w-full text-left px-3 py-2 hover:bg-pink-50 rounded-md text-pink-600 font-medium"
+    >
+      Women
+    </button>
+
+    <button
+      onClick={() => { setShowMenu(false); router.push("/category/kids"); }}
+      className="block w-full text-left px-3 py-2 hover:bg-pink-50 rounded-md text-pink-600 font-medium"
+    >
+      Kids
+    </button>
+
+    <button
+      onClick={() => { setShowMenu(false); router.push("/category/bangles"); }}
+      className="block w-full text-left px-3 py-2 hover:bg-pink-50 rounded-md text-pink-600 font-medium"
+    >
+      Bangles
+    </button>
+
+  </div>
+)}
+  
     </nav>
   );
 }
