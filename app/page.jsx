@@ -33,32 +33,37 @@ export default function Home() {
       <div className="px-6 md:px-16 lg:px-32 pt-6 space-y-16">
 
         {/* Hero Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="rounded-3xl shadow-xl bg-white/40 backdrop-blur-xl p-10 flex flex-col md:flex-row items-center gap-8"
-        >
-          <div className="space-y-4">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-800">
-              Shop Style. Live Beautiful 💖
-            </h1>
-            <p className="text-gray-600 text-lg">
-              Trendy gadgets & accessories to express your vibe ✨
-            </p>
-            <button className="px-8 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-pink-500 to-purple-500 shadow-lg hover:shadow-xl hover:scale-105 transition">
-              Explore Now ✨
-            </button>
-          </div>
-          <motion.img
-            src="https://res.cloudinary.com/ds8908v8l/image/upload/v1761824234/images_2_akwxpz.jpg"
-            alt="hero"
-            className="w-[300px] md:w-[420px]"
-            animate={{ y: [0, -10, 0] }}
-            transition={{ repeat: Infinity, duration: 3 }}
-          />
-        </motion.div>
-
+<motion.div
+  initial={{ opacity: 0, y: 40 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.7 }}
+  
+  className="rounded-3xl shadow-xl bg-white/40 backdrop-blur-xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-6 md:gap-8 text-center md:text-left"
+>
+  
+  <div className="space-y-4 flex flex-col items-center md:items-start">
+    <h1 
+      
+      className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800"
+    >
+      Shop Style. Live Beautiful 💖
+    </h1>
+    <p className="text-gray-600 text-lg">
+      Trendy gadgets & accessories to express your vibe ✨
+    </p>
+    <button className="px-8 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-pink-500 to-purple-500 shadow-lg hover:shadow-xl hover:scale-105 transition">
+      Explore Now ✨
+    </button>
+  </div>
+  <motion.img
+    src="https://res.cloudinary.com/ds8908v8l/image/upload/v1761824234/images_2_akwxpz.jpg"
+    alt="hero"
+    
+    className="w-full max-w-[280px] sm:max-w-[320px] md:w-[420px] md:max-w-none"
+    animate={{ y: [0, -10, 0] }}
+    transition={{ repeat: Infinity, duration: 3 }}
+  />
+</motion.div>
         <HeaderSlider />
         <HomeProducts />
         <FeaturedProduct />

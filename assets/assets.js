@@ -47,6 +47,11 @@ import product_details_page_apple_earphone_image2 from "./product_details_page_a
 import product_details_page_apple_earphone_image3 from "./product_details_page_apple_earphone_image3.png";
 import product_details_page_apple_earphone_image4 from "./product_details_page_apple_earphone_image4.png";
 import product_details_page_apple_earphone_image5 from "./product_details_page_apple_earphone_image5.png";
+// new photos
+import banner_Image from "./banner_Image.png";
+import summer_dress_image from "./summer_dress_image.png";
+import evening_dress_image from "./evening_dress_image.png";
+import casual_dress_image from "./casual_dress_image.png";
 
 export const assets = {
   logo,
@@ -69,6 +74,7 @@ export const assets = {
   arrow_icon_white,
   heart_icon,
   star_icon,
+  banner_Image,
   redirect_icon,
   star_dull_icon,
   header_headphone_image,
@@ -97,7 +103,10 @@ export const assets = {
   product_details_page_apple_earphone_image3,
   product_details_page_apple_earphone_image4,
   product_details_page_apple_earphone_image5,
-  checkmark
+  checkmark,
+  summer_dress_image,
+  evening_dress_image,
+  casual_dress_image
 };
 
 export const BagIcon = () => {
