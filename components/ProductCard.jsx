@@ -37,8 +37,9 @@ const ProductCard = ({ product }) => {
       {/* Product Image */}
       {/* --- UPDATED: Using aspect-square for responsive height --- */}
       <div className="relative w-full aspect-square overflow-hidden rounded-xl bg-pink-50 flex items-center justify-center">
+        
         <Image
-          src={product.image[0]}
+          src={ product.image[0] }
           alt={product.name}
           width={800}
           height={800}

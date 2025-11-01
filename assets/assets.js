@@ -61,8 +61,23 @@ import women_product06_Image from "./women_product06_Image.png";
 import women_product07_Image from "./women_product07_Image.png";
 import women_product08_Image from "./women_product08_Image.png";
 import women_product09_Image from "./women_product09_Image.png";
-import women_product10_Image from "./women_product10_Image.png"
- 
+import women_product10_Image from "./women_product10_Image.png";
+import bangles1_image from "./bangles1_image.png";
+import bangles2_image from "./bangles2_image.png";
+import bangles3_image from "./bangles3_image.png";
+ import bangles_product1_Image from "./bangles_product01_Image.png"
+ import bangles_product2_Image from "./bangles_product02_Image.png"
+ import bangles_product3_Image from "./bangles_product03_Image.png"
+ import bangles_product4_Image from "./bangles_product04_Image.png"
+import bangles_product5_Image from "./bangles_product05_Image.png"
+ import bangles_product6_Image from "./bangles_product06_Image.png"
+ import bangles_product7_Image from "./bangles_product07_Image.png"
+ import bangles_product8_Image from "./bangles_product08_Image.png"
+ import bangles_product9_Image from "./bangles_product09_Image.png"
+ import bangles_product10_Image from "./bangles_product010_Image.png"
+ import ethnic_sale_image from "./ethnic_sale_image.png"
+ import bangle_sale_image from "./bangle_sale_image.png"
+ import festive_sale_image from "./festive_sale_image.png"
 
 
 
@@ -74,6 +89,22 @@ import women_product10_Image from "./women_product10_Image.png"
 
 
 export const assets = {
+  ethnic_sale_image,
+  bangle_sale_image,
+  festive_sale_image,
+  bangles_product1_Image,
+  bangles_product2_Image,
+  bangles_product3_Image,
+  bangles_product4_Image,
+  bangles_product5_Image,
+  bangles_product6_Image,
+  bangles_product7_Image,
+  bangles_product8_Image,
+  bangles_product9_Image,
+  bangles_product10_Image,
+  bangles1_image,
+  bangles2_image,
+  bangles3_image,
   women_product10_Image,
    women_product04_Image,
   women_product05_Image,
@@ -189,132 +220,120 @@ export const productsDummyData = [
     "date": 1738667236865,
     "__v": 0
   },
+  
   {
-    "_id": "67a1f52e3f34a77b6dde914a",
+    "_id": "67a1f4e43f34a77b6dde9150",
     "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "Bose QuietComfort 45",
-    "description": "The Bose QuietComfort 45 headphones are engineered for exceptional sound quality and unparalleled noise cancellation. With a 24-hour battery life and comfortable, lightweight design, these headphones deliver premium audio for any environment. Whether on a flight, in the office, or at home, the Bose QC45 blocks out distractions, offering an immersive listening experience.",
-    "price": 429.99,
-    "offerPrice": 329.99,
+    "name": "Classic Gold-Plated Bangle Set",
+    "description": "A versatile set of 12 gold-plated bangles, perfect for daily wear or stacking with other bracelets. Lightweight and durable.",
+    "price": 19.99,
+    "offerPrice": 14.99,
     "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/m16coelz8ivkk9f0nwrz.webp"
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1762007570/bangles_product02_Image_kzzyzt.png",
     ],
-    "category": "Headphone",
-    "date": 1738667310300,
+    "category": "Bangle",
+    "date": 1738668000001,
     "__v": 0
   },
   {
-    "_id": "67a1f5663f34a77b6dde914c",
+    "_id": "67a1f4e43f34a77b6dde9151",
     "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "Samsung Galaxy S23",
-    "description": "The Samsung Galaxy S23 offers an all-encompassing mobile experience with its advanced AMOLED display, offering vibrant visuals and smooth interactions. Equipped with top-of-the-line fitness tracking features and cutting-edge technology, this phone delivers outstanding performance. With powerful hardware, a sleek design, and long battery life, the S23 is perfect for those who demand the best in mobile innovation.",
-    "price": 899.99,
-    "offerPrice": 799.99,
+    "name": "Embroidered Georgette Kurti",
+    "description": "Elegant pastel green georgette kurti with fine chikankari embroidery. Ideal for office wear or casual outings.",
+    "price": 39.99,
+    "offerPrice": 29.99,
     "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/xjd4eprpwqs7odbera1w.webp"
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1762007278/festive_sale_image_u2kyjl.png"
     ],
-    "category": "Smartphone",
-    "date": 1738667366224,
+    "category": "Women",
+    "date": 1738668000002,
     "__v": 0
   },
   {
-    "_id": "67a1f5993f34a77b6dde914e",
+    "_id": "67a1f4e43f34a77b6dde9152",
     "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "Garmin Venu 2",
-    "description": "The Garmin Venu 2 smartwatch blends advanced fitness tracking with sophisticated design, offering a wealth of features such as heart rate monitoring, GPS, and sleep tracking. Built with a 24-hour battery life, this watch is ideal for fitness enthusiasts and anyone looking to enhance their daily lifestyle. With a stunning AMOLED display and customizable watch faces, the Venu 2 combines technology with style seamlessly.",
-    "price": 399.99,
-    "offerPrice": 349.99,
+    "name": "Bridal Kundan & Pearl Kada",
+    "description": "A single, broad bridal kada handcrafted with high-quality Kundan stones and faux pearls. Features a screw-on clasp for a secure fit.",
+    "price": 59.99,
+    "offerPrice": 44.99,
     "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/hdfi4u3fmprazpnrnaga.webp"
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1762007580/bangles_product08_Image_z51n4r.png"
     ],
-    "category": "Earphone",
-    "date": 1738667417511,
+    "category": "Bangle",
+    "date": 1738668000003,
     "__v": 0
   },
   {
-    "_id": "67a1f5ef3f34a77b6dde9150",
+    "_id": "67a1f4e43f34a77b6dde9153",
     "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "PlayStation 5",
-    "description": "The PlayStation 5 takes gaming to the next level with ultra-HD graphics, a powerful 825GB SSD, and ray tracing technology for realistic visuals. Whether you're into high-action games or immersive storytelling, the PS5 delivers fast loading times, seamless gameplay, and stunning visuals. It's a must-have for any serious gamer looking for the ultimate gaming experience.",
-    "price": 599.99,
-    "offerPrice": 499.99,
+    "name": "Designer Silk Lehenga Choli",
+    "description": "A stunning navy blue silk lehenga choli with heavy zari and stonework. Comes with a matching net dupatta.",
+    "price": 249.99,
+    "offerPrice": 199.99,
     "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/dd3l13vfoartrgbvkkh5.webp"
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1762007371/women_product09_Image_vz2uw0.png"
     ],
-    "category": "Accessories",
-    "date": 1738667503075,
+    "category": "Women",
+    "date": 1738668000004,
     "__v": 0
   },
   {
-    "_id": "67a1f70c3f34a77b6dde9156",
+    "_id": "67a1f4e43f34a77b6dde9154",
     "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "Canon EOS R5",
-    "description": "The Canon EOS R5 is a game-changing mirrorless camera with a 45MP full-frame sensor, offering ultra-high resolution and the ability to shoot 8K video. Whether you're capturing professional-quality stills or cinematic video footage, this camera delivers exceptional clarity, speed, and color accuracy. With advanced autofocus and in-body stabilization, the R5 is ideal for photographers and videographers alike.",
-    "price": 4199.99,
-    "offerPrice": 3899.99,
+    "name": "Oxidized Silver Charm Bangles",
+    "description": "Set of 4 oxidized silver bangles with small, dangling charm accents. Perfect for a boho or fusion look.",
+    "price": 24.99,
+    "offerPrice": 18.99,
     "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/r5h370zuujvrw461c6wy.webp"
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1762007591/bangles_product05_Image_aas6zh.png"
     ],
-    "category": "Camera",
-    "date": 1738667788883,
+    "category": "Bangle",
+    "date": 1738668000005,
     "__v": 0
   },
   {
-    "_id": "67a1f7c93f34a77b6dde915a",
+    "_id": "67a1f4e43f34a77b6dde9155",
     "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "MacBook Pro 16",
-    "description": "The MacBook Pro 16, powered by Apple's M2 Pro chip, offers outstanding performance with 16GB RAM and a 512GB SSD. Whether you're editing high-resolution video, developing software, or multitasking with ease, this laptop can handle the toughest tasks. It features a stunning Retina display with True Tone technology, making it a top choice for professionals in creative industries or anyone who demands premium performance in a portable form.",
-    "price": 2799.99,
-    "offerPrice": 2499.99,
+    "name": "Casual Cotton Printed Saree",
+    "description": "Lightweight and comfortable pure cotton saree with a beautiful block print design. Includes an unstitched blouse piece.",
+    "price": 34.99,
+    "offerPrice": 24.99,
     "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/rzri7kytphxalrm9rubd.webp"
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1762007407/women_product06_Image_sga205.png"
     ],
-    "category": "Laptop",
-    "date": 1738667977644,
+    "category": "Women",
+    "date": 1738668000006,
     "__v": 0
   },
   {
-    "_id": "67a1f8363f34a77b6dde915c",
+    "_id": "67a1f4e43f34a77b6dde9156",
     "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "Sony WF-1000XM5",
-    "description": "Sony WF-1000XM5 true wireless earbuds deliver immersive sound with Hi-Res Audio and advanced noise cancellation technology. Designed for comfort and quality, they provide a stable, snug fit for a secure listening experience. Whether you're working out or traveling, these earbuds will keep you connected with the world around you while enjoying rich, clear sound.",
-    "price": 349.99,
-    "offerPrice": 299.99,
+    "name": "Colorful Meenakari Bangle Set",
+    "description": "Vibrant hand-painted Meenakari bangles in a set of 6. Enamel work in shades of blue, green, and red.",
+    "price": 29.99,
+    "offerPrice": 22.99,
     "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/e3zjaupyumdkladmytke.webp"
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1762007599/bangles_product04_Image_deraut.png"
     ],
-    "category": "Earphone",
-    "date": 1738668086331,
+    "category": "Bangle",
+    "date": 1738668000007,
     "__v": 0
   },
   {
-    "_id": "67a1f85e3f34a77b6dde915e",
+    "_id": "67a1f4e43f34a77b6dde9157",
     "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "Samsung Projector 4k",
-    "description": "The Samsung 4K Projector offers an immersive cinematic experience with ultra-high-definition visuals and realistic color accuracy. Equipped with a built-in speaker, it delivers rich sound quality to complement its stunning 4K resolution. Perfect for movie nights, gaming, or presentations, this projector is the ultimate choice for creating an at-home theater experience or professional setting.",
-    "price": 1699.99,
-    "offerPrice": 1499.99,
+    "name": "Denim Co-ord Set",
+    "description": "A trendy and stylish denim co-ord set, including a crop jacket and high-waist pants. Perfect for a modern, casual look.",
+    "price": 79.99,
+    "offerPrice": 59.99,
     "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/qqdcly8a8vkyciy9g0bw.webp"
+      "https://res.cloudinary.com/ds8908v8l/image/upload/v1762007384/women_product10_Image_jqbuwk.png"
     ],
-    "category": "Accessories",
-    "date": 1738668126660,
-    "__v": 0
-  },
-  {
-    "_id": "67a1fa4b3f34a77b6dde9166",
-    "userId": "user_2sZFHS1UIIysJyDVzCpQhUhTIhw",
-    "name": "ASUS ROG Zephyrus G16",
-    "description": "The ASUS ROG Zephyrus G16 gaming laptop is powered by the Intel Core i9 processor and features an RTX 4070 GPU, delivering top-tier gaming and performance. With 16GB of RAM and a 1TB SSD, this laptop is designed for gamers who demand extreme power, speed, and storage. Equipped with a stunning 16-inch display, it's built to handle the most demanding titles and applications with ease.",
-    "price": 2199.99,
-    "offerPrice": 1999.99,
-    "image": [
-      "https://raw.githubusercontent.com/avinashdm/gs-images/main/quickcart/wig1urqgnkeyp4t2rtso.webp"
-    ],
-    "category": "Laptop",
-    "date": 1738668619198,
+    "category": "Women",
+    "date": 1738668000008,
     "__v": 0
   }
+
 ]
 
 export const userDummyData = {

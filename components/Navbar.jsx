@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { assets } from "@/assets/assets";
-import { Heart, ShoppingBag, User, Search } from "lucide-react";
+// UPDATED: Added Store and Menu icons, removed unused Heart
+import { ShoppingBag, User, Search, Store, Menu } from "lucide-react"; 
 import { useState } from "react";
 
 export default function Navbar() {
@@ -18,7 +19,8 @@ export default function Navbar() {
       <div className="flex items-center justify-between px-4 md:px-10 lg:px-20 py-3">
         {/* Logo */}
         <div
-          className="flex items-center cursor-pointer"
+          // UPDATED: Added flex-shrink-0 to prevent logo from squishing on mobile
+          className="flex-shrink-0 flex items-center cursor-pointer"
           onClick={() => router.push("/")}
         >
           <Image
@@ -33,10 +35,10 @@ export default function Navbar() {
           <Link href="/women" className="hover:text-pink-600">
             WOMEN
           </Link>
-          <Link href="/category/bangles" className="hover:text-pink-600">
+          <Link href="/bangles" className="hover:text-pink-600">
             BANGLES
           </Link>
-          <Link href="/category/kids" className="hover:text-pink-600">
+          <Link href="/kids" className="hover:text-pink-600">
             KIDS
           </Link>
           <Link href="/" className="hover:text-pink-600">
@@ -73,46 +75,70 @@ export default function Navbar() {
             <ShoppingBag size={20} />
             <span>Bag</span>
           </Link>
+
+          {/* Seller */}
+          <Link
+            href="/seller"
+            className="flex flex-col items-center hover:text-pink-600"
+          >
+            {/* UPDATED: Changed icon from ShoppingBag to Store */}
+            <Store size={20} />
+            <span>Seller</span>
+          </Link>
         </div>
 
         {/* --- UPDATED MOBILE ICONS --- */}
-        {/* All mobile controls are now in this single div. 
-            'justify-between' on the parent will push this whole group to the right. */}
-        <div className="md:hidden flex items-center gap-4">
-          {/* Search (MOVED HERE) */}
-          <button onClick={() => router.push("/search")}>
-            <Search size={22} className="text-gray-700" />
+        {/* This is a new, cleaner icon-only layout for mobile */}
+        <div className="md:hidden flex items-center gap-5 text-gray-700">
+          {/* Search */}
+          <button
+            onClick={() => router.push("/search")}
+            className="hover:text-pink-600"
+          >
+            <Search size={22} />
           </button>
 
-          {/* Account */}
+          {/* Profile */}
           <button
             onClick={() => router.push("/signin")}
-            className="bg-pink-500 text-white px-4 py-1.5 rounded-full text-sm"
+            className="hover:text-pink-600"
           >
-            Account
+            <User size={22} />
           </button>
 
-          {/* Dropdown Button (MOVED HERE) */}
+          {/* Seller (NEW) */}
+          <button
+            onClick={() => router.push("/seller")}
+            className="hover:text-pink-600"
+          >
+            <Store size={22} />
+          </button>
+
+          {/* Bag (NEW) */}
+          <button
+            onClick={() => router.push("/cart")}
+            className="hover:text-pink-600"
+          >
+            <ShoppingBag size={22} />
+          </button>
+
+          {/* Mobile Menu (for categories) */}
           <button
             onClick={() => setShowMenu(!showMenu)}
-            className="bg-pink-50 text-pink-600 border border-pink-200 px-3 py-1.5 rounded-full text-xs font-medium"
+            className="hover:text-pink-600"
           >
-            Shop ▼
+            <Menu size={24} />
           </button>
         </div>
       </div>
 
-      {/* THIS DIV WAS REMOVED
-        <div className="md:hidden flex items-center gap-3"> ... </div> 
-      */}
-
-      {/* Dropdown Menu (This stays right where it is) */}
+      {/* Dropdown Menu (No changes needed here) */}
       {showMenu && (
         <div className="md:hidden absolute mt-2 right-4 bg-white border border-pink-200 rounded-lg shadow-lg z-50 p-2 text-sm w-32">
           <button
             onClick={() => {
               setShowMenu(false);
-              router.push("/category/women");
+              router.push("/women");
             }}
             className="block w-full text-left px-3 py-2 hover:bg-pink-50 rounded-md text-pink-600 font-medium"
           >
@@ -122,7 +148,7 @@ export default function Navbar() {
           <button
             onClick={() => {
               setShowMenu(false);
-              router.push("/category/kids");
+              router.push("/kids");
             }}
             className="block w-full text-left px-3 py-2 hover:bg-pink-50 rounded-md text-pink-600 font-medium"
           >
@@ -132,7 +158,7 @@ export default function Navbar() {
           <button
             onClick={() => {
               setShowMenu(false);
-              router.push("/category/bangles");
+              router.push("/bangles");
             }}
             className="block w-full text-left px-3 py-2 hover:bg-pink-50 rounded-md text-pink-600 font-medium"
           >

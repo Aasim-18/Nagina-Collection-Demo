@@ -6,35 +6,35 @@ import Image from "next/image";
 const HeaderSlider = () => {
   const sliderData = [
     {
-      id: 1,
-      title: "Find Your Aesthetic – Cute & Classy Accessories!",
-      offer: "Limited Time Glam Sale – 30% Off ✨",
-      buttonText1: "Shop Now",
-      buttonText2: "Discover More",
-      imgSrc: assets.header_headphone_image,
-      bg: "bg-pink-200",
-      gradient: "from-pink-200 via-pink-100 to-white",
-    },
-    {
-      id: 2,
-      title: "Girl Gamers Rise 🎮 – PS5 For Your Vibe!",
-      offer: "Hurry! Few Left 💥",
-      buttonText1: "Grab Yours",
-      buttonText2: "Explore Deals",
-      imgSrc: assets.header_playstation_image,
-      bg: "bg-rose-200",
-      gradient: "from-rose-200 via-rose-100 to-white",
-    },
-    {
-      id: 3,
-      title: "Work • Create • Shine – MacBook For Stylish Creators 💻✨",
-      offer: "Special Offer – 40% Off! 💖",
-      buttonText1: "Order Now",
-      buttonText2: "See Details",
-      imgSrc: assets.header_macbook_image,
-      bg: "bg-fuchsia-200",
-      gradient: "from-fuchsia-200 via-fuchsia-100 to-white",
-    },
+    id: 1,
+    title: "The Grand Ethnic Gala: Sparkle & Shine!",
+    offer: "Up to 60% Off Sarees & Kurtis 💖",
+    buttonText1: "Shop Women",
+    buttonText2: "View Collection",
+    imgSrc: assets.ethnic_sale_image, // Replace with your image path
+    bg: "bg-amber-200",
+    gradient: "from-amber-200 via-amber-100 to-white",
+  },
+  {
+    id: 2,
+    title: "Bangle Bonanza: Adorn Your Wrists!",
+    offer: "Buy 2 Get 1 Free on All Bangles ✨",
+    buttonText1: "Shop Bangles",
+    buttonText2: "Explore Designs",
+    imgSrc: assets.bangle_sale_image, // Replace with your image path
+    bg: "bg-rose-200",
+    gradient: "from-rose-200 via-rose-100 to-white",
+  },
+  {
+    id: 3,
+    title: "Festive Favourites: Lehengas & Jewellery",
+    offer: "Flat 40% Off The Festive Edit 💥",
+    buttonText1: "Shop Lehengas",
+    buttonText2: "See Jewellery",
+    imgSrc: assets.festive_sale_image, // Replace with your image path
+    bg: "bg-red-200",
+    gradient: "from-red-200 via-red-100 to-white",
+  },
   ];
 
   const [currentSlide, setCurrentSlide] = useState(0);
