@@ -52,8 +52,38 @@ import banner_Image from "./banner_Image.png";
 import summer_dress_image from "./summer_dress_image.png";
 import evening_dress_image from "./evening_dress_image.png";
 import casual_dress_image from "./casual_dress_image.png";
+import women_product01_Image from "./women_product01_Image.png";
+import women_product001_Image from "./women_product001_Image.png";
+import women_product002_Image from "./women_product002_Image.png";
+import women_product04_Image from "./women_product04_Image.png";
+import women_product05_Image from "./women_product05_Image.png";
+import women_product06_Image from "./women_product06_Image.png";
+import women_product07_Image from "./women_product07_Image.png";
+import women_product08_Image from "./women_product08_Image.png";
+import women_product09_Image from "./women_product09_Image.png";
+import women_product10_Image from "./women_product10_Image.png"
+ 
+
+
+
+
+
+
+
+
+
 
 export const assets = {
+  women_product10_Image,
+   women_product04_Image,
+  women_product05_Image,
+  women_product06_Image,
+  women_product07_Image,
+  women_product08_Image,
+  women_product09_Image,
+  women_product002_Image,
+  women_product001_Image,
+  women_product01_Image,
   logo,
   search_icon,
   user_icon,
